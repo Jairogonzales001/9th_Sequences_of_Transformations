@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sequences of Transformations</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Print Worksheet Section -->
+    <div class="print-worksheet">
+        <div class="worksheet-header">
+            <h1>Sequences of Transformations</h1>
+            <p class="worksheet-subtitle">Mapping Figures Using Multiple Transformations</p>
+            <div class="worksheet-info">
+                <span>Name: _______________________</span>
+                <span>Date: _____________</span>
+                <span>Period: _______</span>
+            </div>
+            <div class="worksheet-standard">Standard: MA.912.GR.2.3</div>
+        </div>
+
+        <div class="worksheet-section">
+            <h2>Key Concepts</h2>
+            <div class="worksheet-concept-box">
+                <p><strong>Rigid Transformations:</strong> Translations, Rotations, Reflections (preserve size and shape)</p>
+                <p><strong>Sequence:</strong> Multiple transformations applied in order</p>
+                <p><strong>Map onto itself:</strong> Figure ends up in same position (symmetry)</p>
+                <p><strong>Congruent figures:</strong> Same size and shape (rigid transformations only)</p>
+                <p><strong>Similar figures:</strong> Same shape, different size (includes dilation)</p>
+                <p><strong>Lines of Symmetry:</strong> Lines where reflection maps figure onto itself</p>
+            </div>
+        </div>
+
+        <div class="worksheet-section">
+            <h2>Part A: Identifying Transformation Types</h2>
+            <p class="worksheet-instructions">Identify the transformation: Translation, Rotation, Reflection, or Dilation.</p>
+            <div class="worksheet-problems">
+                <div class="worksheet-problem">
+                    <span class="problem-number">1.</span>
+                    <span>Figure slides 5 units right and 3 units up</span>
+                    <span class="answer-blank">_______</span>
+                </div>
+                <div class="worksheet-problem">
+                    <span class="problem-number">2.</span>
+                    <span>Figure flips over the y-axis</span>
+                    <span class="answer-blank">_______</span>
+                </div>
+                <div class="worksheet-problem">
+                    <span class="problem-number">3.</span>
+                    <span>Figure turns 90 degrees around a point</span>
+                    <span class="answer-blank">_______</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="worksheet-section">
+            <h2>Part B: Sequences of Transformations</h2>
+            <p class="worksheet-instructions">Describe the sequence of transformations.</p>
+            <div class="worksheet-problems">
+                <div class="worksheet-problem">
+                    <span class="problem-number">4.</span>
+                    <span>What sequence maps a figure onto a congruent figure?</span>
+                    <div class="answer-lines">_______________________________________________</div>
+                </div>
+                <div class="worksheet-problem">
+                    <span class="problem-number">5.</span>
+                    <span>What sequence maps a figure onto a similar (but not congruent) figure?</span>
+                    <div class="answer-lines">_______________________________________________</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="worksheet-section">
+            <h2>Part C: Apply Your Knowledge</h2>
+            <div class="worksheet-problems">
+                <div class="worksheet-problem">
+                    <span class="problem-number">6-10.</span>
+                    <span>Mixed practice problems on transformation sequences</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Interactive Content -->
+    <div class="container no-print">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>Sequences of Transformations</h1>
+                <div class="standards-box">
+                    <span class="standard-tag">MA.912.GR.2.3</span>
+                </div>
+            </div>
+            <button class="worksheet-btn" onclick="printWorksheet()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 9V2h12v7"></path>
+                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                    <rect x="6" y="14" width="12" height="8"></rect>
+                </svg>
+                Print Worksheet
+            </button>
+        </header>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text" id="progressText">0%</div>
+            <div class="phase-indicators">
+                <div class="phase-dot active" data-phase="1">1</div>
+                <div class="phase-dot" data-phase="2">2</div>
+                <div class="phase-dot" data-phase="3">3</div>
+                <div class="phase-dot" data-phase="4">4</div>
+                <div class="phase-dot" data-phase="5">5</div>
+            </div>
+        </div>
+
+        <!-- Phase 1: Introduction -->
+        <div class="content-card active" id="phase1">
+            <div class="phase-header">
+                <span class="phase-number">Phase 1</span>
+                <h2>Understanding Transformation Sequences</h2>
+            </div>
+
+            <div class="intro-content">
+                <div class="concept-highlight">
+                    <div class="concept-icon">
+                        <svg viewBox="0 0 120 100" width="120" height="90">
+                            <!-- Original triangle -->
+                            <polygon points="15,70 35,30 55,70" fill="none" stroke="#0891b2" stroke-width="2"/>
+                            <!-- Arrow 1 -->
+                            <path d="M58,50 L72,50" fill="none" stroke="#10b981" stroke-width="2" marker-end="url(#arrow1)"/>
+                            <!-- Translated triangle -->
+                            <polygon points="75,70 95,30 115,70" fill="none" stroke="#0891b2" stroke-width="2" stroke-dasharray="4"/>
+                            <text x="65" y="40" font-size="7" fill="#10b981">sequence</text>
+                        </svg>
+                    </div>
+                    <div class="concept-text">
+                        <h3>What is a Sequence of Transformations?</h3>
+                        <p>A <strong>sequence of transformations</strong> is when we apply multiple transformations one after another to move, flip, rotate, or resize a figure.</p>
+                    </div>
+                </div>
+
+                <div class="learning-objectives">
+                    <h3>Today's Learning Objectives</h3>
+                    <ul>
+                        <li>Identify sequences of transformations that map a figure onto itself</li>
+                        <li>Identify sequences that map a figure onto a congruent figure</li>
+                        <li>Identify sequences that map a figure onto a similar figure</li>
+                        <li>Determine transformation sequences for triangles and quadrilaterals</li>
+                        <li>Recognize lines of symmetry through reflection transformations</li>
+                    </ul>
+                </div>
+
+                <div class="key-concepts">
+                    <h3>Types of Transformations</h3>
+
+                    <div class="concept-card">
+                        <div class="concept-visual">
+                            <div class="transform-box translation">
+                                <span class="transform-icon">&#8594;</span>
+                                <span class="transform-label">Slide</span>
+                            </div>
+                        </div>
+                        <div class="concept-info">
+                            <h4>Translation (Slide)</h4>
+                            <p>Moves every point of a figure the same distance in the same direction.</p>
+                            <p class="example">Like sliding a book across a table!</p>
+                        </div>
+                    </div>
+
+                    <div class="concept-card">
+                        <div class="concept-visual">
+                            <div class="transform-box reflection">
+                                <span class="transform-icon">&#8596;</span>
+                                <span class="transform-label">Flip</span>
+                            </div>
+                        </div>
+                        <div class="concept-info">
+                            <h4>Reflection (Flip)</h4>
+                            <p>Flips a figure over a line, creating a mirror image.</p>
+                            <p class="example">Like looking in a mirror!</p>
+                        </div>
+                    </div>
+
+                    <div class="concept-card">
+                        <div class="concept-visual">
+                            <div class="transform-box rotation">
+                                <span class="transform-icon">&#8635;</span>
+                                <span class="transform-label">Turn</span>
+                            </div>
+                        </div>
+                        <div class="concept-info">
+                            <h4>Rotation (Turn)</h4>
+                            <p>Turns a figure around a fixed point by a certain angle.</p>
+                            <p class="example">Like hands on a clock!</p>
+                        </div>
+                    </div>
+
+                    <div class="concept-card">
+                        <div class="concept-visual">
+                            <div class="transform-box dilation">
+                                <span class="transform-icon">&#x2922;</span>
+                                <span class="transform-label">Scale</span>
+                            </div>
+                        </div>
+                        <div class="concept-info">
+                            <h4>Dilation (Scale)</h4>
+                            <p>Enlarges or shrinks a figure by a scale factor from a center point.</p>
+                            <p class="example">Like zooming in or out on a photo!</p>
+                        </div>
+                    </div>
+
+                    <div class="formula-highlight">
+                        <h4>Key Insight</h4>
+                        <div class="formula-box">Rigid transformations (translation, reflection, rotation) = Congruent figures</div>
+                        <p class="formula-note">If you include dilation, you get similar figures (same shape, possibly different size).</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="navigation-buttons">
+                <button class="nav-btn secondary" disabled>Previous</button>
+                <button class="nav-btn primary" onclick="nextPhase()">Continue to Video</button>
+            </div>
+        </div>
+
+        <!-- Phase 2: Video -->
+        <div class="content-card" id="phase2">
+            <div class="phase-header">
+                <span class="phase-number">Phase 2</span>
+                <h2>Video Lesson</h2>
+            </div>
+
+            <div class="video-container">
+                <iframe
+                    src="https://www.youtube.com/embed/XiAoUDfrar0"
+                    title="Sequences of Transformations"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="video-notes">
+                <h3>Key Takeaways</h3>
+                <ul>
+                    <li>Transformations can be combined in sequences</li>
+                    <li>The order of transformations matters!</li>
+                    <li>Rigid transformations preserve size and shape (congruence)</li>
+                    <li>Figures with symmetry can map onto themselves</li>
+                    <li>Lines of symmetry are found through reflections</li>
+                </ul>
+            </div>
+
+            <div class="navigation-buttons">
+                <button class="nav-btn secondary" onclick="prevPhase()">Previous</button>
+                <button class="nav-btn primary" onclick="nextPhase()">Continue to Practice</button>
+            </div>
+        </div>
+
+        <!-- Phase 3: Guided Practice -->
+        <div class="content-card" id="phase3">
+            <div class="phase-header">
+                <span class="phase-number">Phase 3</span>
+                <h2>Guided Practice</h2>
+            </div>
+
+            <p class="phase-description">Work through these exercises step by step. Complete all 4 exercises to continue.</p>
+
+            <!-- Exercise 1: Mapping onto Congruent Figure -->
+            <div class="exercise-container" id="exercise1">
+                <div class="exercise-header">
+                    <span class="exercise-number">Exercise 1</span>
+                    <h3>Mapping to a Congruent Figure</h3>
+                </div>
+
+                <div class="problem-display">
+                    <div class="relation-display">
+                        <svg viewBox="0 0 200 100" width="200" height="100" class="triangle-svg">
+                            <!-- Original -->
+                            <polygon points="30,80 50,30 70,80" fill="rgba(8,145,178,0.2)" stroke="#0891b2" stroke-width="2"/>
+                            <text x="50" y="95" font-size="8" fill="#0891b2">A</text>
+                            <!-- Translated -->
+                            <polygon points="130,80 150,30 170,80" fill="rgba(8,145,178,0.2)" stroke="#0891b2" stroke-width="2" stroke-dasharray="4"/>
+                            <text x="150" y="95" font-size="8" fill="#0891b2">A'</text>
+                            <!-- Arrow -->
+                            <path d="M75,55 L125,55" fill="none" stroke="#10b981" stroke-width="2" marker-end="url(#arrowhead)"/>
+                        </svg>
+                    </div>
+                    <div class="problem-text">
+                        <p>Triangle A is translated to create Triangle A'. Are they congruent?</p>
+                        <p class="hint">Think: Does translation change the size or shape?</p>
+                    </div>
+                </div>
+
+                <div class="step-container visible active" id="ex1-step1">
+                    <div class="step-header">
+                        <span class="step-badge">Step 1</span>
+                        <span>Does a translation change the size of a figure?</span>
+                    </div>
+                    <div class="step-content">
+                        <div class="choice-group">
+                            <button class="choice-btn" onclick="checkStep1Ex1('no')">No, size stays the same</button>
+                            <button class="choice-btn" onclick="checkStep1Ex1('yes')">Yes, size changes</button>
+                        </div>
+                        <span class="result-badge" id="ex1-result1"></span>
+                    </div>
+                </div>
+
+                <div class="step-container hidden" id="ex1-step2">
+                    <div class="step-header">
+                        <span class="step-badge">Step 2</span>
+                        <span>Since translation is a rigid transformation, what can we say about Triangle A and Triangle A'?</span>
+                    </div>
+                    <div class="step-content">
+                        <div class="choice-group">
+                            <button class="choice-btn" onclick="checkStep2Ex1('congruent')">They are congruent</button>
+                            <button class="choice-btn" onclick="checkStep2Ex1('similar')">They are only similar</button>
+                        </div>
+                        <span class="result-badge" id="ex1-result2"></span>
+                    </div>
+                </div>
+
+                <div class="step-container hidden" id="ex1-step3">
+                    <div class="step-header complete">
+                        <span class="step-badge success">Complete!</span>
+                        <span>Translation preserves size and shape, so the figures are congruent!</span>
+                    </div>
+                    <button class="continue-btn" onclick="completeExercise(1)">Continue to Exercise 2</button>
+                </div>
+            </div>
+
+            <!-- Exercise 2: Sequence with Reflection -->
+            <div class="exercise-container" id="exercise2" style="display: none;">
+                <div class="exercise-header">
+                    <span class="exercise-number">Exercise 2</span>
+                    <h3>Reflection and Translation Sequence</h3>
+                </div>
+
+                <div class="problem-display">
+                    <div class="relation-display">
+                        <svg viewBox="0 0 200 100" width="200" height="100" class="triangle-svg">
+                            <!-- Original -->
+                            <polygon points="30,70 50,30 70,70" fill="rgba(8,145,178,0.2)" stroke="#0891b2" stroke-width="2"/>
+                            <!-- Mirror line -->
+                            <line x1="100" y1="10" x2="100" y2="90" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5"/>
+                            <!-- Reflected then translated -->
+                            <polygon points="130,70 150,30 170,70" fill="rgba(8,145,178,0.2)" stroke="#0891b2" stroke-width="2" stroke-dasharray="4"/>
+                            <text x="100" y="98" font-size="7" fill="#f59e0b">reflect</text>
+                        </svg>
+                    </div>
+                    <div class="problem-text">
+                        <p>A figure is first reflected, then translated. Is the result congruent to the original?</p>
+                        <p class="hint">Think: Are both transformations rigid?</p>
+                    </div>
+                </div>
+
+                <div class="step-container visible active" id="ex2-step1">
+                    <div class="step-header">
+                        <span class="step-badge">Step 1</span>
+                        <span>Is reflection a rigid transformation?</span>
+                    </div>
+                    <div class="step-content">
+                        <div class="choice-group">
+                            <button class="choice-btn" onclick="checkStep1Ex2('yes')">Yes, it preserves size and shape</button>
+                            <button class="choice-btn" onclick="checkStep1Ex2('no')">No, it changes the figure</button>
+                        </div>
+                        <span class="result-badge" id="ex2-result1"></span>
+                    </div>
+                </div>
+
+                <div class="step-container hidden" id="ex2-step2">
+                    <div class="step-header">
+                        <span class="step-badge">Step 2</span>
+                        <span>If we do a reflection followed by a translation, is the final figure congruent to the original?</span>
+                    </div>
+                    <div class="step-content">
+                        <div class="choice-group">
+                            <button class="choice-btn" onclick="checkStep2Ex2('yes')">Yes, both are rigid transformations</button>
+                            <button class="choice-btn" onclick="checkStep2Ex2('no')">No, the sequence changes size</button>
+                        </div>
+                        <span class="result-badge" id="ex2-result2"></span>
+                    </div>
+                </div>
+
+                <div class="step-container hidden" id="ex2-step3">
+                    <div class="step-header complete">
+                        <span class="step-badge success">Complete!</span>
+                        <span>A sequence of rigid transformations always produces a congruent figure!</span>
+                    </div>
+                    <button class="continue-btn" onclick="completeExercise(2)">Continue to Exercise 3</button>
+                </div>
+            </div>
+
+            <!-- Exercise 3: Mapping onto Itself (Symmetry) -->
+            <div class="exercise-container" id="exercise3" style="display: none;">
+                <div class="exercise-header">
+                    <span class="exercise-number">Exercise 3</span>
+                    <h3>Mapping a Figure onto Itself</h3>
+                </div>
+
+                <div class="problem-display">
+                    <div class="relation-display">
+                        <svg viewBox="0 0 200 100" width="200" height="100" class="triangle-svg">
+                            <!-- Square -->
+                            <rect x="60" y="20" width="60" height="60" fill="rgba(8,145,178,0.2)" stroke="#0891b2" stroke-width="2"/>
+                            <!-- Symmetry lines -->
+                            <line x1="90" y1="10" x2="90" y2="90" stroke="#f59e0b" stroke-width="1" stroke-dasharray="4"/>
+                            <line x1="50" y1="50" x2="130" y2="50" stroke="#f59e0b" stroke-width="1" stroke-dasharray="4"/>
+                            <text x="135" y="55" font-size="7" fill="#f59e0b">lines of</text>
+                            <text x="135" y="65" font-size="7" fill="#f59e0b">symmetry</text>
+                        </svg>
+                    </div>
+                    <div class="problem-text">
+                        <p>A square has multiple lines of symmetry. What happens when you reflect it over a line of symmetry?</p>
+                        <p class="hint">Think: Where does the square end up?</p>
+                    </div>
+                </div>
+
+                <div class="step-container visible active" id="ex3-step1">
+                    <div class="step-header">
+                        <span class="step-badge">Step 1</span>
+                        <span>When you reflect a square over its vertical line of symmetry, where does it land?</span>
+                    </div>
+                    <div class="step-content">
+                        <div class="choice-group">
+                            <button class="choice-btn" onclick="checkStep1Ex3('itself')">It maps onto itself</button>
+                            <button class="choice-btn" onclick="checkStep1Ex3('different')">It moves to a different position</button>
+                        </div>
+                        <span class="result-badge" id="ex3-result1"></span>
+                    </div>
+                </div>
+
+                <div class="step-container hidden" id="ex3-step2">
+                    <div class="step-header">
+                        <span class="step-badge">Step 2</span>
+                        <span>How many lines of symmetry does a square have?</span>
+                    </div>
+                    <div class="step-content">
+                        <div class="choice-group">
+                            <button class="choice-btn" onclick="checkStep2Ex3('2')">2 lines</button>
+                            <button class="choice-btn" onclick="checkStep2Ex3('4')">4 lines</button>
+                        </div>
+                        <span class="result-badge" id="ex3-result2"></span>
+                    </div>
+                </div>
+
+                <div class="step-container hidden" id="ex3-step3">
+                    <div class="step-header complete">
+                        <span class="step-badge success">Complete!</span>
+                        <span>A square has 4 lines of symmetry (2 through midpoints, 2 through diagonals). Reflecting over any maps it onto itself!</span>
+                    </div>
+                    <button class="continue-btn" onclick="completeExercise(3)">Continue to Exercise 4</button>
+                </div>
+            </div>
+
+            <!-- Exercise 4: Similar vs Congruent -->
+            <div class="exercise-container" id="exercise4" style="display: none;">
+                <div class="exercise-header">
+                    <span class="exercise-number">Exercise 4</span>
+                    <h3>Similar but Not Congruent</h3>
+                </div>
+
+                <div class="problem-display">
+                    <div class="relation-display">
+                        <svg viewBox="0 0 200 100" width="200" height="100" class="triangle-svg">
+                            <!-- Small triangle -->
+                            <polygon points="30,70 45,40 60,70" fill="rgba(8,145,178,0.2)" stroke="#0891b2" stroke-width="2"/>
+                            <text x="45" y="82" font-size="7" fill="#0891b2">original</text>
+                            <!-- Large triangle (dilated) -->
+                            <polygon points="100,80 130,20 160,80" fill="rgba(239,68,68,0.2)" stroke="#ef4444" stroke-width="2"/>
+                            <text x="130" y="92" font-size="7" fill="#ef4444">dilated</text>
+                        </svg>
+                    </div>
+                    <div class="problem-text">
+                        <p>A triangle is dilated by a scale factor of 2. Is the new triangle congruent or similar to the original?</p>
+                        <p class="hint">Think: Does dilation change the size?</p>
+                    </div>
+                </div>
+
+                <div class="step-container visible active" id="ex4-step1">
+                    <div class="step-header">
+                        <span class="step-badge">Step 1</span>
+                        <span>What does dilation do to a figure?</span>
+                    </div>
+                    <div class="step-content">
+                        <div class="choice-group">
+                            <button class="choice-btn" onclick="checkStep1Ex4('size')">Changes size but keeps shape</button>
+                            <button class="choice-btn" onclick="checkStep1Ex4('nothing')">Keeps both size and shape</button>
+                        </div>
+                        <span class="result-badge" id="ex4-result1"></span>
+                    </div>
+                </div>
+
+                <div class="step-container hidden" id="ex4-step2">
+                    <div class="step-header">
+                        <span class="step-badge">Step 2</span>
+                        <span>Since the size changed but the shape stayed the same, the figures are:</span>
+                    </div>
+                    <div class="step-content">
+                        <div class="choice-group">
+                            <button class="choice-btn" onclick="checkStep2Ex4('congruent')">Congruent</button>
+                            <button class="choice-btn" onclick="checkStep2Ex4('similar')">Similar but not congruent</button>
+                        </div>
+                        <span class="result-badge" id="ex4-result2"></span>
+                    </div>
+                </div>
+
+                <div class="step-container hidden" id="ex4-step3">
+                    <div class="step-header complete">
+                        <span class="step-badge success">Complete!</span>
+                        <span>Dilation creates similar figures. For congruence, you need only rigid transformations (no dilation)!</span>
+                    </div>
+                    <button class="continue-btn" onclick="completeExercise(4)">Continue to Independent Practice</button>
+                </div>
+            </div>
+
+            <div class="navigation-buttons">
+                <button class="nav-btn secondary" onclick="prevPhase()">Previous</button>
+                <button class="nav-btn primary" onclick="nextPhase()" id="phase3Next" disabled>Continue</button>
+            </div>
+        </div>
+
+        <!-- Phase 4: Independent Practice -->
+        <div class="content-card" id="phase4">
+            <div class="phase-header">
+                <span class="phase-number">Phase 4</span>
+                <h2>Independent Practice</h2>
+            </div>
+
+            <p class="phase-description">Answer each question. Score: <span id="independentScore">0</span>/10</p>
+
+            <div class="independent-grid">
+                <div class="independent-problem">
+                    <span class="problem-number">1</span>
+                    <div class="problem-content">
+                        <p>Which transformation slides a figure?</p>
+                        <div class="input-row">
+                            <button class="choice-btn small" onclick="checkIndependent(1, 'translation')">Translation</button>
+                            <button class="choice-btn small" onclick="checkIndependent(1, 'rotation')">Rotation</button>
+                            <button class="choice-btn small" onclick="checkIndependent(1, 'reflection')">Reflection</button>
+                            <span class="result-icon" id="ind1-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">2</span>
+                    <div class="problem-content">
+                        <p>Which transformation flips a figure over a line?</p>
+                        <div class="input-row">
+                            <button class="choice-btn small" onclick="checkIndependent(2, 'translation')">Translation</button>
+                            <button class="choice-btn small" onclick="checkIndependent(2, 'reflection')">Reflection</button>
+                            <button class="choice-btn small" onclick="checkIndependent(2, 'dilation')">Dilation</button>
+                            <span class="result-icon" id="ind2-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">3</span>
+                    <div class="problem-content">
+                        <p>Do rigid transformations preserve size?</p>
+                        <div class="input-row">
+                            <button class="choice-btn small" onclick="checkIndependent(3, 'yes')">Yes</button>
+                            <button class="choice-btn small" onclick="checkIndependent(3, 'no')">No</button>
+                            <span class="result-icon" id="ind3-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">4</span>
+                    <div class="problem-content">
+                        <p>A reflection followed by a rotation produces:</p>
+                        <div class="input-row">
+                            <button class="choice-btn small" onclick="checkIndependent(4, 'congruent')">Congruent figure</button>
+                            <button class="choice-btn small" onclick="checkIndependent(4, 'similar')">Similar figure</button>
+                            <span class="result-icon" id="ind4-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">5</span>
+                    <div class="problem-content">
+                        <p>Which transformation changes size?</p>
+                        <div class="input-row">
+                            <button class="choice-btn small" onclick="checkIndependent(5, 'rotation')">Rotation</button>
+                            <button class="choice-btn small" onclick="checkIndependent(5, 'dilation')">Dilation</button>
+                            <span class="result-icon" id="ind5-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">6</span>
+                    <div class="problem-content">
+                        <p>How many lines of symmetry does an equilateral triangle have?</p>
+                        <div class="input-row">
+                            <button class="choice-btn small" onclick="checkIndependent(6, '1')">1</button>
+                            <button class="choice-btn small" onclick="checkIndependent(6, '3')">3</button>
+                            <button class="choice-btn small" onclick="checkIndependent(6, '6')">6</button>
+                            <span class="result-icon" id="ind6-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">7</span>
+                    <div class="problem-content">
+                        <p>Dilation creates figures that are:</p>
+                        <div class="input-row">
+                            <button class="choice-btn small" onclick="checkIndependent(7, 'congruent')">Congruent</button>
+                            <button class="choice-btn small" onclick="checkIndependent(7, 'similar')">Similar</button>
+                            <span class="result-icon" id="ind7-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">8</span>
+                    <div class="problem-content">
+                        <p>Rotating a figure 360° maps it to:</p>
+                        <div class="input-row">
+                            <button class="choice-btn small" onclick="checkIndependent(8, 'itself')">Itself</button>
+                            <button class="choice-btn small" onclick="checkIndependent(8, 'new')">A new position</button>
+                            <span class="result-icon" id="ind8-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">9</span>
+                    <div class="problem-content">
+                        <p>Which is NOT a rigid transformation?</p>
+                        <div class="input-row">
+                            <button class="choice-btn small" onclick="checkIndependent(9, 'translation')">Translation</button>
+                            <button class="choice-btn small" onclick="checkIndependent(9, 'dilation')">Dilation</button>
+                            <span class="result-icon" id="ind9-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">10</span>
+                    <div class="problem-content">
+                        <p>Reflecting a figure twice over parallel lines is the same as:</p>
+                        <div class="input-row">
+                            <button class="choice-btn small" onclick="checkIndependent(10, 'translation')">Translation</button>
+                            <button class="choice-btn small" onclick="checkIndependent(10, 'rotation')">Rotation</button>
+                            <span class="result-icon" id="ind10-result"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="final-score" id="finalScore" style="display: none;">
+                <h3>Practice Complete!</h3>
+                <p>Your Score: <span id="finalScoreNumber"></span></p>
+            </div>
+
+            <div class="navigation-buttons">
+                <button class="nav-btn secondary" onclick="prevPhase()">Previous</button>
+                <button class="nav-btn primary" onclick="nextPhase()" id="phase4Next" disabled>Complete Lesson</button>
+            </div>
+        </div>
+
+        <!-- Phase 5: Completion -->
+        <div class="content-card" id="phase5">
+            <div class="phase-header">
+                <span class="phase-number">Phase 5</span>
+                <h2>Lesson Complete!</h2>
+            </div>
+
+            <div class="completion-content">
+                <div class="completion-icon">
+                    <svg viewBox="0 0 100 100" width="100" height="100">
+                        <circle cx="50" cy="50" r="45" fill="#0891b2" opacity="0.2"/>
+                        <!-- Transformation arrows -->
+                        <path d="M30,50 L50,30 L70,50" fill="none" stroke="#0891b2" stroke-width="3"/>
+                        <path d="M30,70 L50,50 L70,70" fill="none" stroke="#0891b2" stroke-width="2" stroke-dasharray="3"/>
+                        <path d="M35,75 L45,85 L70,55" fill="none" stroke="#10b981" stroke-width="4" stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <h3>Congratulations!</h3>
+                <p>You've completed Sequences of Transformations!</p>
+
+                <div class="summary-box">
+                    <h4>What You Learned:</h4>
+                    <ul>
+                        <li>Rigid transformations (translation, reflection, rotation) create congruent figures</li>
+                        <li>Dilation creates similar figures (same shape, different size)</li>
+                        <li>Sequences of rigid transformations preserve congruence</li>
+                        <li>Lines of symmetry are where reflections map a figure onto itself</li>
+                        <li>A 360° rotation maps any figure onto itself</li>
+                    </ul>
+                </div>
+
+                <div class="score-summary">
+                    <h4>Your Results</h4>
+                    <div class="score-details">
+                        <div class="score-item">
+                            <span class="score-label">Guided Practice</span>
+                            <span class="score-value">4/4</span>
+                        </div>
+                        <div class="score-item">
+                            <span class="score-label">Independent Practice</span>
+                            <span class="score-value" id="finalIndScore">0/10</span>
+                        </div>
+                        <div class="score-item total">
+                            <span class="score-label">Overall Score</span>
+                            <span class="score-value" id="overallScore">4/14</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="print-summary">
+                    <p><strong>Standard:</strong> MA.912.GR.2.3</p>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="action-btn" onclick="printResults()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 9V2h12v7"></path>
+                            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                            <rect x="6" y="14" width="12" height="8"></rect>
+                        </svg>
+                        Print Results
+                    </button>
+                    <button class="action-btn secondary" onclick="restartLesson()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                            <path d="M3 3v5h5"></path>
+                        </svg>
+                        Restart Lesson
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Print Results Section -->
+    <div class="print-results">
+        <div class="results-header">
+            <h1>Sequences of Transformations</h1>
+            <p>Student Results</p>
+            <div class="results-info">
+                <span>Name: _______________________</span>
+                <span>Date: _____________</span>
+            </div>
+            <div class="results-standard">Standard: MA.912.GR.2.3</div>
+        </div>
+
+        <div class="results-section">
+            <h2>Guided Practice: 4/4</h2>
+            <p class="results-note">All guided exercises completed successfully.</p>
+        </div>
+
+        <div class="results-section">
+            <h2>Independent Practice Results</h2>
+            <div id="printIndependentResults"></div>
+        </div>
+
+        <div class="results-final">
+            <h2>Final Score: <span id="printFinalScore"></span></h2>
+            <p>Percentage: <span id="printPercentage"></span></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
